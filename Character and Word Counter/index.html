@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Character and Word Counter</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="counter-box">
+        <h2>Character and Word Counter</h2>
+
+        <textarea id="textInput" maxlength="200" placeholder="Start typing here..."></textarea>
+
+        <div class="info-bar">
+            <span id="counter">Words: 0 | Characters: 0 / 200</span>
+            <button id="clearBtn">Clear</button>
+        </div>
+    </div>
+
+    <script>
+        const textInput = document.getElementById('textInput');
+        const counter = document.getElementById('counter');
+        const clearBtn = document.getElementById('clearBtn');
+        const maxChars = 200;
+
+        function updateCounter() {
+            const text = textInput.value;
+            const charCount = text.length;
+
+            // Count words: trim text, split by whitespace, ignore empty results
+            const wordCount = text.trim() === '' ? 0 : text.trim().split(/\s+/).length;
+
+            counter.textContent = 'Words: ' + wordCount + ' | Characters: ' + charCount + ' / ' + maxChars;
+
+            // Turn the counter red once the limit is reached
+            if (charCount >= maxChars) {
+                counter.classList.add('limit-reached');
+            } else {
+                counter.classList.remove('limit-reached');
+            }
+        }
+
+        // Update counts as the user types
+        textInput.addEventListener('input', updateCounter);
+
+        // Clear button resets the textarea and counts
+        clearBtn.addEventListener('click', function () {
+            textInput.value = '';
+            updateCounter();
+            textInput.focus();
+        });
+
+        // Initialize on page load
+        updateCounter();
+    </script>
+
+</body>
+
+</html>
